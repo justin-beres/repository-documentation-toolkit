@@ -1,0 +1,26 @@
+# Operating system
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE and editor state
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Local logs and temporary diagram rendering output
+*.log
+.plantuml-tmp/
+plantuml-temp/
