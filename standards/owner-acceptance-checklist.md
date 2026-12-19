@@ -17,6 +17,7 @@ Complete before documentation is generated or existing target documentation is c
 - [ ] Repository identity and explicit local root are correct.
 - [ ] Branch, HEAD/no-commit state, tracked changes, untracked files, and staged index have been reviewed.
 - [ ] Existing documentation inventory and useful content to preserve are identified.
+- [ ] Git tracking eligibility and applicable ignore restrictions were checked for every proposed documentation path; owner decisions are recorded before approval.
 - [ ] Implemented functionality and its evidence have been summarized; planned, partial, inferred, and unknown behavior are distinguished.
 - [ ] Architecture assessment is evidence-based and does not assume a particular style.
 - [ ] Documentation gaps, contradictions, risks, and limitations are identified.
@@ -51,7 +52,8 @@ Review the exact final file inventory and verification results. Resolve blocking
 - [ ] AGENTS.md instructions are accurate, durable, nonconflicting, and preserve existing valid instructions.
 - [ ] Diagrams answer approved questions; notation, boundaries, relationships, status, and evidence are semantically correct.
 - [ ] Diagram sources and rendered outputs agree; syntax, rendering, SVG integrity, links, and visual readability results are reported separately.
-- [ ] Markdown links, source references, headings, terminology, and whitespace have been checked, including untracked files.
+- [ ] If owner-assisted visual review is used, the owner explicitly accepts each actual SVG by path and SHA-256; local hashes match. PNG-proxy review is recorded separately.
+- [ ] Markdown links, source references, headings, terminology, trailing whitespace, and EOF blank lines have been checked across tracked, untracked, and explicitly approved ignored outputs.
 - [ ] Verification evidence supports material claims; NOT RUN, BLOCKED, and NOT APPLICABLE items are not represented as PASS.
 - [ ] Confidentiality review covers approved documentation, diagrams, diagnostic excerpts, and states pattern-scan limitations.
 - [ ] Historical audit findings remain intact; later resolutions are recorded separately with status and evidence.
@@ -60,9 +62,29 @@ Review the exact final file inventory and verification results. Resolve blocking
 - [ ] Final documentation inventory matches the approved scope; any scope changes received approval.
 - [ ] All blocking findings have been resolved or returned for decision.
 - [ ] Any accepted nonblocking limitations and their impact are recorded below.
-- [ ] **Owner accepts the listed documentation deliverables.**
+- [ ] **Owner accepts the listed documentation deliverables** (select only for a final Accepted Gate 2 decision).
 
-**Gate 2 decision:** [ ] Accepted  [ ] Rejected  [ ] Deferred
+**Gate 2 decision:** [ ] Accepted  [ ] Conditional mechanical-correction authorization only  [ ] Rejected  [ ] Deferred
+
+Conditional authorization is not final documentation acceptance or commit authorization. If selected, complete the fields below. After the authorized corrections and successful re-verification, return the updated report and hashes for a renewed Gate 2 decision.
+
+Approved paths and original report/hash reference:
+
+> [List exact paths and the accepted report/manifest.]
+
+Allowed mechanical corrections only:
+
+> [Specify exact formatting-only operations.]
+
+Conditions that must pass:
+
+> [Specify unchanged-content, hash, and verification conditions.]
+
+Owner and date:
+
+> [Owner name and date.]
+
+Conditional authorization does not permit substantive content or diagram changes, inventory expansion, or staging/commit.
 
 Accepted limitations and rationale:
 

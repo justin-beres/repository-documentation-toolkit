@@ -84,9 +84,9 @@ For each rendering, authors MUST:
 3. Render the approved source to SVG locally.
 4. Verify that each expected output exists, is nonempty, parses as XML/SVG, and has no renderer error-diagram marker or obvious error content.
 5. Inspect source and generated output for unexpected remote resources or embedded sensitive values.
-6. Visually inspect every rendered diagram and record the result and viewer/method where material.
+6. Visually inspect every rendered diagram and record the result and viewer/method where material. If the executing agent cannot inspect the final SVG directly, the owner MAY inspect the actual SVG and provide explicit visual acceptance naming each file and its SHA-256. Recompute the local hash and confirm it matches before recording owner-assisted visual PASS.
 
-Successful syntax validation and file generation do not prove semantic correctness or visual acceptability. If local rendering or visual inspection is blocked, report the applicable result as BLOCKED or NOT RUN under the verification standard; do not report acceptance as passed.
+Automated SVG structure checks, PNG-proxy visual review, and owner-assisted inspection of the actual SVG are distinct results. A PNG proxy does not establish visual acceptance of the SVG. Without matching owner confirmation, direct SVG visual review remains BLOCKED or NOT RUN. Successful syntax validation and file generation do not prove semantic correctness or visual acceptability. If local rendering or visual inspection is blocked, report the applicable result under the verification standard; do not report acceptance as passed.
 
 ## 9. Readability and accessibility
 

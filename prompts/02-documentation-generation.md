@@ -20,6 +20,7 @@ Supply each applicable value. Missing required input, ambiguous authorization, i
 | `APPROVED_DOCUMENTATION_SCOPE` | **Required, Gate 1 approved.** | Exact deliverables, locations, diagram inventory, exclusions, and verification scope. |
 | `AUDIT_REPORT` | **Required, accepted handoff.** | Complete Prompt 01 report and handoff record, supplied in-session or by an owner-approved local reference. |
 | `OWNER_AUTHORIZATION` | **Required, human-supplied.** | Explicit Gate 1 approval for the exact documentation generation/change scope and verification activities. |
+| `CONDITIONAL_CORRECTION_AUTHORIZATION` | Required only for a post-Gate-2 mechanical correction. | Owner authorization naming exact paths, formatting-only operations, conditions, and initial accepted report/hash manifest. It does not grant final acceptance, inventory expansion, or commit permission. |
 | `VERIFICATION_REPORT` | Not an input. | Produced by this prompt for Prompt 03. |
 | `APPROVED_FILE_INVENTORY`, `APPROVED_COMMIT_MESSAGE` | Not a commit authorization here. | Prompt 03 inputs after owner acceptance. |
 
@@ -53,6 +54,7 @@ If any required reference is unavailable or conflicts with the accepted scope, s
 7. Compare current inventory and status with the audit handoff: branch, HEAD, existing tracked changes, untracked files, staged files, approved documentation files, and source/configuration files material to claims. Identify owner changes and hashes for protected files where useful.
 8. If material drift could invalidate evidence, profile, approval, safety assessment, or output ownership, stop and report it. Do not automatically revert, stash, reset, or overwrite. Request a refreshed audit or explicit owner decision.
 9. Reconfirm exact approved path inventory and exclusions. Do not expand scope based on convenience or a newly discovered gap; report it for owner approval.
+10. Confirm the audit's tracking-eligibility results still apply. If an approved output path is now ignored or its tracking status is unresolved, stop and request owner guidance; do not change `.gitignore` or force-add it. Preserve the scoped ignored-document metadata baseline and do not inspect unrelated ignored files.
 
 ## Generate approved documentation
 
@@ -97,13 +99,17 @@ Use an isolated, uniquely named temporary directory outside existing approved ou
 
 If a viewer or validation tool is unavailable, report NOT RUN or BLOCKED; do not claim visual or structural acceptance. A render passing does not prove diagram semantics.
 
+If direct visual inspection of a final SVG is unavailable, the owner MAY inspect the actual SVG and provide explicit visual acceptance naming each file and its SHA-256. Recompute each local SVG hash before recording owner-assisted visual PASS. Keep this result distinct from automated SVG structure checks and any PNG-proxy visual review; a PNG proxy does not establish visual acceptance of the SVG. Without matching owner confirmation, report visual review as NOT RUN or BLOCKED.
+
 ## Documentation and safe regression verification
 
 Apply all relevant verification categories in the verification standard: baseline/scope; functional and architectural accuracy; diagram semantics, syntax, rendering, integrity, and visual readability; Markdown and references; operational guidance; regression checks if safe and authorized; confidentiality; and working-tree integrity.
 
-Check all approved and untracked documentation directly. Verify relative links and referenced files, source evidence, headings, code fences, terminology, status classifications, internal consistency, whitespace, and diagram source/render pairs. Do not rely only on `git diff --check`.
+Directly inspect every approved text output for trailing spaces/tabs and unnecessary blank lines at EOF, including tracked, untracked, and specifically approved ignored files. Preserve one normal terminating newline, intentional Markdown hard-break whitespace, and meaningful fenced-code content. Review context before correction; do not strip whitespace blindly. Also verify relative links and referenced files, source evidence, headings, code fences, terminology, status classifications, internal consistency, and diagram source/render pairs. Do not rely only on `git diff --check`.
 
 When verification finds a documentation or diagram defect within the approved scope, correct it and rerun every affected check. If a correction would add a deliverable, alter unrelated owner content, or exceed approved scope, report the issue and request owner approval instead. Never change software implementation to make documentation pass.
+
+After Gate 2, make a mechanical formatting correction only when the owner explicitly authorizes conditional correction of the exact paths and operations. Record original hashes first; change no substantive text or diagram semantics. Recheck substantive content/rendering semantics, recompute hashes for corrected files, confirm unaffected hashes are unchanged, and repeat all affected and required verification. Return the revised manifest and report for renewed owner Gate 2 acceptance. Conditional authorization is not automatic acceptance or Gate 3 commit permission. Stop if content changes substantively or any check fails.
 
 Run application commands or tests only when explicitly included in the approved verification scope and safe. Before execution assess production access, external APIs, database/filesystem writes, sensitive data, credentials, network, installation, and resource effects. Prefer existing isolated environments. Do not install dependencies or launch a production-connected application without separate authorization. Do not change application code or tests to fix failures. Report tests not performed as NOT RUN, BLOCKED, or NOT APPLICABLE with reasons.
 
@@ -112,6 +118,7 @@ Run application commands or tests only when explicitly included in the approved 
 Before reporting:
 
 - Compare initial and final target inventories, status, index, and protected hashes where applicable.
+- Preserve metadata and hashes for approved ignored documentation; inspect no unrelated ignored files. Report tracking eligibility and any unresolved restriction.
 - Confirm only approved target documentation paths were created or changed.
 - Confirm the staged index matches its initial baseline; this prompt staged no files and altered no pre-existing staged content. Confirm no toolkit files were modified.
 - Confirm application source, tests, dependency manifests, operational configuration, and operational data remain unchanged.
@@ -120,7 +127,7 @@ Before reporting:
 
 ## Required verification report and handoff
 
-Provide a completion report with: executive summary; scope and exclusions; initial target baseline; outputs created/modified; diagram inventory; tool provenance and versions; separate semantic, syntax, render, SVG, visual, Markdown/link, functional/architectural, operational/regression, confidentiality, and integrity results; each result labeled PASS, FAIL, NOT RUN, BLOCKED, or NOT APPLICABLE; evidence; failures; limitations; post-audit resolution statuses; final approved file inventory; a SHA-256 manifest for every approved output; and final target Git status. Use an available local hashing tool without installation or environment change. If hashes cannot be produced, state the limitation and include another owner-reviewable way to establish accepted content identity.
+Provide a completion report with: executive summary; scope and exclusions; initial target baseline; outputs created/modified; diagram inventory; tool provenance and versions; separate semantic, syntax, render, SVG, visual (method identified), Markdown/link, functional/architectural, operational/regression, confidentiality, and integrity results; each result labeled PASS, FAIL, NOT RUN, BLOCKED, or NOT APPLICABLE; evidence; failures; limitations; post-audit resolution statuses; final approved file inventory; a SHA-256 manifest for every approved output; and final target Git status. For owner-assisted SVG visual review, report the owner's explicit confirmation and matching file hashes; keep PNG-proxy results separate. Use an available local hashing tool without installation or environment change. If hashes cannot be produced, state the limitation and include another owner-reviewable way to establish accepted content identity.
 
 End with this session-independent handoff. Do not create an extra file unless its storage is explicitly owner-approved.
 
@@ -137,6 +144,7 @@ Approved scope and actual documentation inventory:
 SHA-256 manifest for each final approved file (or documented limitation):
 Approved diagram inventory and source/render paths:
 Verification results by category (PASS/FAIL/NOT RUN/BLOCKED/NOT APPLICABLE):
+SVG visual review method and owner confirmations/hash matches (if applicable):
 Tool versions/provenance and Graphviz executable PlantUML used (or limitation):
 Known limitations and outstanding risks:
 Owner Gate 2 documentation acceptance (decision, scope, date; or pending):

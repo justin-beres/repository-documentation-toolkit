@@ -25,9 +25,9 @@ The toolkit is for repository owners and developers, including people using an A
 
 **Implemented and accepted in Phases 1–2:** repository organization, project boundaries, governance principles, a phased roadmap, an intended operating model, toolchain notes, generalized pilot lessons, and four documentation standards covering documentation content, UML diagrams, verification, and owner acceptance.
 
-**Accepted in Phase 3:** three reusable AI-assisted audit, documentation generation/verification, and documentation-only commit prompts. They have not yet been validated on a target repository.
+**Accepted MVP:** the original three-prompt workflow completed an end-to-end repository documentation pilot. Four essential pilot refinements have since been implemented and statically verified. The toolkit MVP is accepted and ready for normal use; the refined workflow will receive further practical validation through normal repository documentation work. This does not claim universal repository compatibility or execution validation of the refinements.
 
-**Planned:** validation on a second application; optional local PlantUML rendering and multi-repository documentation assessment utilities; and an evaluation of an optional documentation management application. These capabilities are not yet implemented.
+**Deferred:** optional local PlantUML rendering and multi-repository documentation assessment utilities, and any documentation management application. These capabilities are not implemented and are outside the accepted MVP.
 
 ## Intended workflow
 
@@ -38,7 +38,7 @@ The toolkit is for repository owners and developers, including people using an A
 5. Validate links, claims, diagram syntax and rendering, and consistency against implementation evidence.
 6. Obtain owner acceptance, then stage only explicitly approved documentation files for a documentation-only commit. Push or publish only with separate authorization.
 
-This describes the intended workflow. Accepted standards are available in [`standards/`](standards/README.md), and accepted Phase 3 prompts are available in [`prompts/`](prompts/README.md). The prompts have not been pilot-validated; supporting automation is not implemented.
+This describes the intended workflow. Accepted standards are available in [`standards/`](standards/README.md), and the three prompts are available in [`prompts/`](prompts/README.md). The original workflow has completed an end-to-end pilot; the refined workflow will receive further practical validation through normal repository documentation work. Supporting automation and other enhancements are deferred.
 
 ## Repository organization
 
@@ -58,7 +58,7 @@ Documentation must distinguish implemented, planned, inferred, and unverified be
 
 ## Status and roadmap
 
-Phase 0 repository creation is complete based on owner-reported verification. Phases 1, 2, and 3 are accepted. Phase 4 validation remains pending; the toolkit has not been pilot-validated on a second repository. Optional rendering and assessment utilities (Phases 5–6) and application evaluation (Phase 7) follow.
+Phases 0–3 are complete and accepted. The original three-prompt workflow completed an end-to-end repository pilot; four essential refinements were implemented and statically verified. The toolkit MVP is accepted and ready for normal use. Practical validation of the refined workflow will continue through normal repository documentation work. Future automation and enhancements remain deferred.
 
 See the [project roadmap](docs/project-roadmap.md), [operational runbook](docs/runbook.md), [toolchain notes](docs/toolchain.md), and [lessons learned](docs/lessons-learned.md). Directory intentions are described in [prompts](prompts/README.md), [standards](standards/README.md), and [scripts](scripts/README.md).
 

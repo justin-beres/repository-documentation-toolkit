@@ -1,6 +1,6 @@
 # Project roadmap
 
-This roadmap describes toolkit development and status. A future phase's inclusion is not authorization to begin it. Each phase requires owner review at its approval gate. Phase 0 status is based on owner-reported verification. Phases 1, 2, and 3 were accepted by the owner.
+This roadmap describes toolkit development and status. A future phase's inclusion is not authorization to begin it. Each phase requires owner review at its approval gate. Phase 0 status is based on owner-reported verification. Phases 1–3 were accepted. The original three-prompt workflow completed an end-to-end repository pilot; four essential refinements were implemented and statically verified. The toolkit MVP is accepted and ready for normal use. Practical validation of the refined workflow will continue through normal repository documentation work. Future automation and enhancements are deferred.
 
 ## Phase 0 — Repository creation
 
@@ -39,7 +39,7 @@ This roadmap describes toolkit development and status. A future phase's inclusio
 - **Expected deliverables:** Three reusable prompts that reference applicable standards and define inputs, evidence handling, boundaries, and approval points.
 - **Dependencies:** Accepted Phase 2 standards.
 - **Acceptance criteria:** Prompts can be followed without implying target modification or Git authorization; they preserve owner work and separate audit, generation, and commit tasks.
-- **Status:** Complete and accepted by the owner. The prompts have not been applied to or validated against a target repository.
+- **Status:** Complete and accepted. The original three-prompt workflow completed an end-to-end repository pilot. Four essential refinements were later implemented and statically verified; execution validation of the refined workflow remains for normal repository documentation work.
 - **Owner approval gate:** Owner selects and authorizes a target repository before Phase 4 pilot use.
 
 ## Phase 4 — Pilot validation
@@ -49,6 +49,7 @@ This roadmap describes toolkit development and status. A future phase's inclusio
 - **Expected deliverables:** Pilot assessment of accuracy, usability, completeness, repeatability, efficiency, and verification quality; approved toolkit refinements.
 - **Dependencies:** Approved Phase 2 standards and Phase 3 prompts; explicit authorization for the selected target repository.
 - **Acceptance criteria:** Assessment is evidence-based, target work is owner-approved, and issues and follow-up changes are recorded.
+- **Status:** Original workflow pilot and approved essential refinements are complete; refined-workflow practical validation continues through normal repository documentation work.
 - **Owner approval gate:** Owner selects the target and approves both pilot scope and any resulting target-repository changes.
 
 ## Phase 5 — PlantUML rendering automation
@@ -59,6 +60,8 @@ This roadmap describes toolkit development and status. A future phase's inclusio
 - **Dependencies:** Accepted standards and pilot findings; available locally approved PlantUML and Graphviz tools.
 - **Acceptance criteria:** Detailed requirements, supported inputs and outputs, failure behavior, and validation method are agreed and satisfied without network rendering or unsafe overwrites.
 - **Owner approval gate:** Owner approves implementation requirements before executable script work begins.
+
+**Status:** Deferred; future automation and enhancements are outside the accepted MVP.
 
 ## Phase 6 — Repository documentation assessment
 

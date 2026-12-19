@@ -45,12 +45,12 @@ Before staging anything:
 5. Stop if branch/HEAD changed, accepted files changed, new material changes affect accuracy, verification is stale, owner files changed unexpectedly, or baseline drift affects the accepted scope. Request a refreshed audit/verification or owner decision. Do not automatically revert, stash, reset, or overwrite.
 6. Verify every approved path exists and is a documentation deliverable included in Gate 2. Check for path traversal or paths outside the target root. Ensure no approved inventory path resolves into the toolkit.
 7. Compare each approved file's current SHA-256 to the Prompt 02 accepted-content manifest. If a hash differs, or is missing and no sufficient alternative content-identity evidence exists, stop for renewed documentation review and acceptance. Do not presume an edit is immaterial.
-8. Inspect index before staging. If any unrelated staged file exists, stop and report exact staged paths. Do not unstage it. If working-tree owner changes are unrelated, preserve them and ensure they cannot be included.
+8. Inspect the index before staging. If any unrelated staged path exists, stop and report exact paths; do not unstage them. An empty index or an index containing only an approved subset is eligible to proceed. Preserve matching approved staged entries. If an explicitly authorized mechanical correction has a renewed Gate 2 acceptance and revised Prompt 02 manifest, an older staged version of that approved path may be explicitly re-staged under the procedure below.
 9. Confirm no blocking verification failure remains unresolved. An accepted nonblocking limitation is permissible only when owner disposition is recorded.
 
 ## Explicit staging
 
-Stage only the individual, exact paths in `APPROVED_FILE_INVENTORY`. Do not use blanket or broad path staging such as `git add .`, `git add -A`, `git add --all`, or `git commit -a`. Do not stage source, tests, dependencies, configuration, credentials, operational data, or unrelated owner files.
+Stage only the individual, exact paths in `APPROVED_FILE_INVENTORY`. With an empty index, stage each approved path. With an existing index containing only approved paths, preserve entries that match the accepted report and stage only missing approved paths. For a corrected approved path, use an explicit path-specific add to update that entry only after the revised Prompt 02 report and renewed Gate 2 acceptance establish its new approved hash. Preserve all other approved staged entries and repeat the complete staged-content verification. Do not use blanket or broad path staging such as `git add .`, `git add -A`, `git add --all`, or `git commit -a`. Do not stage source, tests, dependencies, configuration, credentials, operational data, or unrelated owner files.
 
 If a command would include files beyond the explicit inventory, do not use it. If staging scope cannot be kept exact or a pre-existing index conflict exists, stop without attempting cleanup.
 
@@ -61,7 +61,8 @@ Before commit, independently verify and report:
 - Staged paths and change types exactly match `APPROVED_FILE_INVENTORY`.
 - Staged count and names match owner approval; no unexpected staged files exist.
 - Full staged content matches the accepted Prompt 02 content and contains no unapproved edits.
-- Staged whitespace and relative references are valid.
+- `git diff --cached --check` passes; direct whitespace/EOF checks also cover approved text outputs not represented in the index.
+- Relative references are valid.
 - Staged documentation and diagrams have been checked for sensitive values; do not reproduce a suspected secret.
 - Unrelated owner changes and protected files remain intact.
 - The approved commit message/convention is satisfied.

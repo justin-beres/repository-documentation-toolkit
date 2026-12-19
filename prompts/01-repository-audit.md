@@ -74,6 +74,8 @@ Inspect only material relevant to the approved audit. Exclude generated dependen
 
 Assess applicable directory structure, languages, source files, frameworks, dependency manifests, package metadata, entry points, configuration, resources, tests (inspect only), build and deployment instructions, integrations, and existing documentation. Identify generated or excluded areas and why they were excluded. Do not install dependencies or execute project commands.
 
+Within the relevant documentation scope only, identify existing ignored documentation using metadata (relative path, file type, size/date, and SHA-256 where safe); do not read or reproduce its contents. Limit discovery to documentation roots already identified in the inventory and documentation-like paths/formats; do not run a repository-wide ignored-file inventory or enumerate unrelated ignored files. For each existing or proposed documentation path, check Git tracking eligibility (for example, with `git check-ignore -v -- <path>`) and identify the applicable root/nested `.gitignore`, repository-local exclude, or configured global ignore rule where reported by Git. Report restrictions before Gate 1. Preserve ignored documentation. If a proposed output is ignored, request owner guidance; never modify `.gitignore` or force-add it under this audit.
+
 ### Functional assessment
 
 Identify repository purpose, evidenced users, implemented capabilities, inputs/outputs, significant workflows, transformations, validation, error handling, persistence, authentication/authorization, external interactions, limitations, and partial/planned features as applicable. Trace representative workflows statically through entry points, calls, data exchange, decisions, persistence, and outputs. Do not present static tracing as verified execution.
@@ -90,13 +92,13 @@ Identify evidenced environments, runtime requirements, installation/dependency m
 
 ### Existing documentation and gaps
 
-Inventory README, agent instructions, architecture/runbook/developer material, audit records, diagrams, and other relevant documents. Assess accuracy, usefulness, audience, links, freshness, conflicts, coverage, and owner changes. Recommend preserving useful content. Identify gaps and stale claims without modifying or replacing anything. Separate documentation gaps from technical defects and proposed remediation.
+Inventory README, agent instructions, architecture/runbook/developer material, audit records, diagrams, and other relevant documents, including scoped ignored documentation by metadata only. Assess accuracy, usefulness, audience, links, freshness, conflicts, coverage, and owner changes. Recommend preserving useful content. Identify gaps and stale claims without modifying or replacing anything. Separate documentation gaps from technical defects and proposed remediation.
 
 ### Profile and proposed scope
 
 Recommend Profile 1 (utility/small script), Profile 2 (application/reusable component), or Profile 3 (complex system/portfolio-grade project) under the documentation standard. Justify selection by functional and architectural complexity, components/integrations, deployment, operational risk, audiences, maintenance, and owner portfolio objectives.
 
-Propose an exact document inventory with purpose, audience, location, and rationale. Propose only diagrams that answer a defined question; identify category, question, audience, evidence, abstraction, and exclusions for each. Do not require every supported diagram type. Propose a verification plan with applicable categories, safe methods, test/toolchain prerequisites, and activities that are unavailable or blocked. Do not conduct the verification plan here.
+Propose an exact document inventory with purpose, audience, location, rationale, and Git tracking eligibility for each path. Identify applicable ignore rules and restrictions before requesting Gate 1. If a tracking-policy change may be needed, describe the restriction and request owner guidance; do not propose an automatic `.gitignore` edit or force-add. Propose only diagrams that answer a defined question; identify category, question, audience, evidence, abstraction, and exclusions for each. Do not require every supported diagram type. Propose a verification plan with applicable categories, safe methods, test/toolchain prerequisites, and activities that are unavailable or blocked. Do not conduct the verification plan here.
 
 ## Required audit report
 
@@ -111,10 +113,10 @@ Return the audit report in the conversation. Do not write it to the target repos
 7. Architectural assessment with evidence references and known deviations.
 8. Runtime workflow traces, explicitly marked static inspection or verified execution (this prompt performs no execution).
 9. Operational assessment and unverified procedures.
-10. Existing documentation inventory and preservation considerations.
+10. Existing documentation inventory, including relevant ignored-document metadata and preservation considerations.
 11. Documentation gaps, contradictions, technical observations, and risks, kept distinct.
 12. Recommended profile and rationale.
-13. Proposed document and diagram inventories, each with purpose.
+13. Proposed document and diagram inventories, each with purpose and Git tracking eligibility; identify applicable ignore restrictions before Gate 1.
 14. Proposed verification plan and safety/toolchain limitations.
 15. Decisions, assumptions, unknowns, limitations, and owner questions.
 16. Final integrity statement confirming no changes, execution, or Git mutations occurred.
@@ -134,6 +136,8 @@ Target HEAD (or no commits):
 Working-tree baseline (tracked changes, untracked files, staged files):
 Documentation profile recommended and rationale:
 Proposed documentation inventory:
+Tracking eligibility and applicable ignore restrictions:
+Relevant ignored documentation metadata baseline (scoped only):
 Proposed diagram inventory:
 Proposed verification scope:
 Verification results: NOT RUN (audit-only); known prerequisites/limits:
